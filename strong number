@@ -1,3 +1,20 @@
+#optimized
+class Solution:
+    def isStrongNumber(self, n):
+        if n <= 0:
+            return "No"
+
+        fact = [1, 1, 2, 6, 24, 120, 720, 5040, 40320, 362880]
+        temp = n
+        total = 0
+
+        while temp > 0:
+            total += fact[temp % 10]
+            temp //= 10
+
+        return "Yes" if total == n else "No"
+
+#simple
 class Solution:
     def isStrongNumber(self, n):
         temp = n
