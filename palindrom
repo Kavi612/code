@@ -1,0 +1,10 @@
+class Solution:
+    def isPalindrome(self, n):
+        temp=n
+        check=0
+        while(temp>0):
+            ld=temp%10
+            check=(check*10)+ld
+            temp=temp//10
+        if(n==check):return True
+        else: return False
