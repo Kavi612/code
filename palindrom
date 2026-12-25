@@ -1,3 +1,16 @@
+#optimized
+class Solution:
+    def isPalindrome(self, n):
+        temp=n
+        check=0
+        while(temp>0):
+            check=(check*10)+(temp%10)
+            temp=temp//10
+        return n == check
+        
+
+
+#simple
 class Solution:
     def isPalindrome(self, n):
         temp=n
