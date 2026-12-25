@@ -1,0 +1,31 @@
+class Solution:
+    def primesInRange(self, queries):
+        max_r = 0
+        for l, r in queries:
+            if r > max_r:
+                max_r = r                  # Fix 1: update max_r
+
+        if max_r < 2:
+            return [0] * len(queries)      # Fix 2: return a list, not 0
+
+        prime = [True] * (max_r + 1)       # Fix 3: use max_r
+        prime[0] = False
+        prime[1] = False
+
+        p = 2
+        while p * p <= max_r:              # Fix 4: <= instead of >=
+            if prime[p]:
+                for i in range(p * p, max_r + 1, p):
+                    prime[i] = False       # Fix 5: prime[i], not prime[p]
+            p += 1
+
+        results = []
+        for l, r in queries:
+            s = max(l, 2)                  # Fix 6a: add max()
+            c = 0
+            for i in range(s, r + 1):
+                if prime[i]:
+                    c += 1
+            results.append(c)
+
+        return results                     # Fix 6b: return the list!
