@@ -1,4 +1,19 @@
+#optimized
+class Solution:
+    def isArmstrong(self, n):
+        tem=n
+        c=len(str(n))
+        sum=0
+        while(tem>0):
+            ld=tem%10
+            sum+=ld**c
+            tem=tem//10
+        if(sum==n):return True
+        else:return False   
 
+
+
+#simple
 class solution():
 
     def arm(self, n: int):
