@@ -1,0 +1,16 @@
+#elucliden
+class Solution:
+    def GCD(self, n1, n2):
+        while n2 != 0:
+            n1, n2 = n2, n1 % n2
+        return n1
+#simple
+class Solution:
+    def GCD(self, n1, n2):
+      small=n1 if n1>n2 else n2
+      while(small>=1):
+        if(n1%small==0 and n2%small==0):
+            return small
+        else:
+            small-=1
+        
