@@ -1,0 +1,15 @@
+import math
+
+class Solution:
+    def addFractions(self, frac1: str, frac2: str) -> str:
+        a, b = map(int, frac1.split("/"))
+        c, d = map(int, frac2.split("/"))
+
+        neu = (a * d) + (b * c)
+        den = b * d
+
+        g = math.gcd(neu, den)
+        neu //= g
+        den //= g
+
+        return f"{neu}/{den}"
